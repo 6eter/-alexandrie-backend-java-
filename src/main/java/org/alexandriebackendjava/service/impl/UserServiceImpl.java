@@ -11,6 +11,8 @@ import org.alexandriebackendjava.service.UserService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 import static org.alexandriebackendjava.mapper.UserMapper.blankIfNull;
 
 @Service
@@ -20,6 +22,26 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final SnowFlake snowFlake;
     private final BCryptPasswordEncoder passwordEncoder;
+
+    @Override
+    public List<UserDto> getAllUsers() {
+        return List.of();
+    }
+
+    @Override
+    public UserDto getUserById(Long id) {
+        return null;
+    }
+
+    @Override
+    public UserDto getUserByUsername(String username) {
+        return null;
+    }
+
+    @Override
+    public List<UserDto> searchPublicUsers(String query) {
+        return List.of();
+    }
 
     @Override
     public UserDto createUser(UserDto userDto) {
@@ -77,5 +99,30 @@ public class UserServiceImpl implements UserService {
         savedUser.setPassword(null);
 
         return UserMapper.mapToUserDto(savedUser);
+    }
+
+    @Override
+    public UserDto updateUser(UserDto userDto) {
+        return null;
+    }
+
+    @Override
+    public void updatePassword(Long id, String currentPassword, String newPassword) {
+
+    }
+
+    @Override
+    public void deleteUser(Long id) {
+
+    }
+
+    @Override
+    public String generateUniqueUsername(String givenName, Long userId) {
+        return "";
+    }
+
+    @Override
+    public void loadAppAdmins() {
+
     }
 }
